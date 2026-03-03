@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINE Beauty Salon｜全身脱毛が月々2,980円から</title>
+    <meta name="description" content="最新医療レーザーで痛みの少ない全身脱毛。初回限定0円カウンセリング実施中。駅徒歩3分、完全個室のプライベート空間。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #d4a0a0;
+            --pink-light: #f0dede;
+            --pink-dark: #b87878;
+            --gold: #c9a96e;
+            --gold-light: #e8d5a8;
+            --cream: #faf6f0;
+            --white: #ffffff;
+            --charcoal: #2a2a2a;
+            --text: #444444;
+            --text-light: #777777;
+            --bg-warm: #fdfaf5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+            color: var(--text);
+            background: var(--bg-warm);
+            line-height: 1.8;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* ===== FLOATING CTA ===== */
+        .floating-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        .floating-cta.visible { transform: translateY(0); }
+        .floating-cta a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .floating-cta .btn-primary {
+            background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+            color: white;
+            box-shadow: 0 4px 15px rgba(212,160,160,0.4);
+        }
+        .floating-cta .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212,160,160,0.5);
+        }
+        .floating-cta .btn-secondary {
+            background: var(--charcoal);
+            color: white;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f8ece8 0%, #faf0eb 30%, #f5e6df 60%, #efe0d8 100%);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 70%;
+            height: 130%;
+            background: radial-gradient(ellipse, rgba(212,160,160,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(to top, var(--bg-warm), transparent);
+        }
+
+        .hero-decoration {
+            position: absolute;
+            top: 60px;
+            right: 5%;
+            width: 400px;
+            height: 500px;
+            border-radius: 200px 200px 120px 120px;
+            background: linear-gradient(180deg, rgba(212,160,160,0.12) 0%, rgba(201,169,110,0.08) 100%);
+            border: 1px solid rgba(212,160,160,0.15);
+        }
+        .hero-decoration::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            border-radius: 180px 180px 100px 100px;
+            border: 1px solid rgba(201,169,110,0.12);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 40px 80px;
+            width: 100%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            padding: 6px 20px;
+            border-radius: 30px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero h1 {
+            font-family: 'Zen Kaku Gothic New', sans-serif;
+            font-weight: 700;
+            font-size: clamp(28px, 5vw, 52px);
+            line-height: 1.4;
+            color: var(--charcoal);
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease 0.15s forwards;
+            opacity: 0;
+        }
+        .hero h1 .accent {
+            color: var(--pink-dark);
+        }
+        .hero h1 .price-highlight {
+            display: inline-block;
+            font-size: clamp(36px, 7vw, 72px);
+            color: var(--pink-dark);
+            position: relative;
+        }
+        .hero h1 .price-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--gold-light);
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(14px, 2vw, 18px);
+            color: var(--text-light);
+            margin-bottom: 32px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.45s forwards;
+            opacity: 0;
+        }
+        .hero-features span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--charcoal);
+            font-weight: 400;
+        }
+        .hero-features span::before {
+            content: '✓';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            background: var(--pink);
+            color: white;
+            border-radius: 50%;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            opacity: 0;
+        }
+        .hero-cta a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-main {
+            background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+            color: white;
+            box-shadow: 0 8px 30px rgba(212,160,160,0.35);
+        }
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212,160,160,0.45);
+        }
+        .btn-outline {
+            border: 2px solid var(--charcoal);
+            color: var(--charcoal);
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: var(--charcoal);
+            color: white;
+        }
+
+        /* ===== CAMPAIGN BANNER ===== */
+        .campaign {
+            background: linear-gradient(135deg, var(--pink-dark) 0%, #c48b8b 100%);
+            padding: 50px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .campaign::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .campaign-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .campaign-label {
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 30px;
+            padding: 4px 20px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .campaign h2 {
+            font-size: clamp(22px, 4vw, 36px);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .campaign .campaign-price {
+            font-size: clamp(40px, 8vw, 64px);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .campaign .campaign-price span {
+            font-size: 0.5em;
+            font-weight: 400;
+        }
+        .campaign .campaign-note {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        /* ===== COMMON SECTION ===== */
+        .section {
+            padding: 100px 20px;
+        }
+        .section-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .section-label {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: clamp(22px, 3.5vw, 32px);
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .section-desc {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 50px;
+            max-width: 600px;
+        }
+        .section.centered { text-align: center; }
+        .section.centered .section-desc { margin-left: auto; margin-right: auto; }
+
+        /* ===== WORRY SECTION ===== */
+        .worry {
+            background: var(--cream);
+        }
+        .worry-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            list-style: none;
+        }
+        .worry-list li {
+            background: white;
+            padding: 28px 24px;
+            border-radius: 16px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease;
+        }
+        .worry-list li:hover { transform: translateY(-4px); }
+        .worry-list li::before {
+            content: '😔';
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+        .worry-list li:nth-child(2)::before { content: '😰'; }
+        .worry-list li:nth-child(3)::before { content: '💸'; }
+        .worry-list li:nth-child(4)::before { content: '⏰'; }
+        .worry-list li:nth-child(5)::before { content: '😣'; }
+        .worry-list li:nth-child(6)::before { content: '🤔'; }
+
+        .worry-arrow {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 40px;
+            color: var(--pink);
+        }
+        .worry-solution {
+            text-align: center;
+            background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .worry-solution small {
+            display: block;
+            font-size: 14px;
+            font-weight: 300;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+
+        /* ===== FEATURES ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--pink), var(--gold));
+        }
+        .feature-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--pink-light);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 12px;
+        }
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* ===== PRICING ===== */
+        .pricing {
+            background: var(--cream);
+        }
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        .pricing-card:hover { transform: translateY(-4px); }
+        .pricing-card.popular {
+            border: 2px solid var(--pink);
+            transform: scale(1.02);
+        }
+        .pricing-card.popular:hover { transform: scale(1.02) translateY(-4px); }
+        .popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 24px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+        }
+        .pricing-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 8px;
+        }
+        .pricing-card .price {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--pink-dark);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+        .pricing-card .price small {
+            font-size: 16px;
+            font-weight: 400;
+        }
+        .pricing-card .price-note {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 28px;
+        }
+        .pricing-card ul li {
+            padding: 8px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .pricing-card ul li::before {
+            content: '●';
+            color: var(--pink);
+            font-size: 8px;
+            flex-shrink: 0;
+        }
+        .pricing-card .btn-card {
+            display: block;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .pricing-card .btn-card:hover {
+            box-shadow: 0 6px 20px rgba(212,160,160,0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ===== FLOW ===== */
+        .flow-steps {
+            position: relative;
+        }
+        .flow-steps::before {
+            content: '';
+            position: absolute;
+            left: 28px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--pink-light);
+        }
+        .flow-step {
+            display: flex;
+            gap: 28px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .flow-step:last-child { margin-bottom: 0; }
+        .flow-num {
+            width: 58px;
+            height: 58px;
+            background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+        .flow-body h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 8px;
+            margin-top: 4px;
+        }
+        .flow-body p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* ===== VOICE ===== */
+        .voice {
+            background: var(--cream);
+        }
+        .voice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .voice-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+        .voice-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .voice-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--pink-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .voice-meta {
+            font-size: 13px;
+        }
+        .voice-meta strong {
+            display: block;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+        .voice-meta span {
+            color: var(--text-light);
+        }
+        .voice-stars {
+            color: var(--gold);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .voice-card p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* ===== FAQ ===== */
+        .faq-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 24px 0;
+        }
+        .faq-q {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--charcoal);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .faq-q::after {
+            content: '+';
+            font-size: 24px;
+            color: var(--pink);
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+        .faq-item.open .faq-q::after {
+            transform: rotate(45deg);
+        }
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        .faq-item.open .faq-a {
+            max-height: 200px;
+            padding-top: 16px;
+        }
+
+        /* ===== FINAL CTA ===== */
+        .final-cta {
+            background: linear-gradient(135deg, #2a2a2a 0%, #3d3d3d 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(212,160,160,0.1) 0%, transparent 70%);
+        }
+        .final-cta .section-label { color: var(--gold-light); }
+        .final-cta .section-title { color: white; }
+        .final-cta .section-desc { color: rgba(255,255,255,0.7); margin-left: auto; margin-right: auto; }
+        .final-cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        .final-cta-buttons a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .final-cta-buttons .btn-main {
+            background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+            color: white;
+            box-shadow: 0 8px 30px rgba(212,160,160,0.3);
+        }
+        .final-cta-buttons .btn-white {
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+        }
+        .final-cta-buttons .btn-white:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--charcoal);
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 12px;
+        }
+        footer .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            color: white;
+            margin-bottom: 8px;
+            letter-spacing: 4px;
+        }
+        footer a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+        }
+        footer .footer-links {
+            margin: 16px 0;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            font-size: 13px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-content { padding: 100px 20px 60px; }
+            .hero-decoration { display: none; }
+            .hero-cta { flex-direction: column; }
+            .hero-cta a { justify-content: center; }
+            .features-grid { grid-template-columns: 1fr; }
+            .pricing-cards { grid-template-columns: 1fr; }
+            .pricing-card.popular { transform: none; }
+            .pricing-card.popular:hover { transform: translateY(-4px); }
+            .voice-grid { grid-template-columns: 1fr; }
+            .flow-steps::before { left: 18px; }
+            .flow-num { width: 38px; height: 38px; font-size: 16px; }
+            .floating-cta { padding: 10px 16px; }
+            .floating-cta a { padding: 12px 20px; font-size: 13px; }
+            .section { padding: 70px 20px; }
+            .campaign { padding: 36px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- FLOATING CTA -->
+<div class="floating-cta" id="floatingCta">
+    <a href="#contact" class="btn-primary">無料カウンセリング予約</a>
+    <a href="tel:0120-000-000" class="btn-secondary">☎ 電話で相談</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-decoration"></div>
+    <div class="hero-content">
+        <div class="hero-badge">初回限定キャンペーン実施中</div>
+        <h1>
+            全身脱毛が<br>
+            月々<span class="price-highlight">2,980</span><span class="accent">円</span>から
+        </h1>
+        <p class="hero-subtitle">最新医療レーザーで、痛みの少ない脱毛体験を。</p>
+        <div class="hero-features">
+            <span>駅徒歩3分</span>
+            <span>完全個室</span>
+            <span>痛み90%カット</span>
+            <span>最短6ヶ月で完了</span>
+        </div>
+        <div class="hero-cta">
+            <a href="#contact" class="btn-main">無料カウンセリングを予約する →</a>
+            <a href="#plan" class="btn-outline">料金プランを見る</a>
+        </div>
+    </div>
+</section>
+
+<!-- CAMPAIGN -->
+<section class="campaign">
+    <div class="campaign-inner">
+        <div class="campaign-label">3月限定キャンペーン</div>
+        <h2>初回カウンセリング＋お試し1回</h2>
+        <div class="campaign-price">0<span>円</span></div>
+        <p class="campaign-note">通常9,800円 → 今だけ無料でお試しいただけます</p>
+    </div>
+</section>
+
+<!-- WORRY -->
+<section class="section worry centered">
+    <div class="section-inner">
+        <span class="section-label">Worry</span>
+        <h2 class="section-title reveal">こんなお悩みありませんか？</h2>
+        <ul class="worry-list reveal">
+            <li>自己処理で肌が荒れてしまう</li>
+            <li>脱毛したいけど痛みが怖い</li>
+            <li>費用が高くて踏み出せない</li>
+            <li>仕事帰りに通える場所がない</li>
+            <li>何回通えば終わるのかわからない</li>
+            <li>どのサロンを選べばいいかわからない</li>
+        </ul>
+        <div class="worry-arrow reveal">▼</div>
+        <div class="worry-solution reveal">
+            そのお悩み、LUMINE Beauty Salonが解決します。
+            <small>最新技術と通いやすさで、理想のお肌へ導きます。</small>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section centered">
+    <div class="section-inner">
+        <span class="section-label">Features</span>
+        <h2 class="section-title reveal">選ばれる5つの理由</h2>
+        <p class="section-desc reveal">多くのお客様に継続してお選びいただいている理由をご紹介します。</p>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-num">01</div>
+                <h3>最新医療レーザーで痛み90%カット</h3>
+                <p>冷却システム搭載の最新機器を導入。従来の脱毛と比べ、痛みを大幅に軽減しました。敏感肌の方にも安心してお受けいただけます。</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-num">02</div>
+                <h3>月々2,980円の明確な料金体系</h3>
+                <p>追加料金は一切なし。カウンセリング時にお伝えした金額以上のご請求はいたしません。分割払いにも対応しています。</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-num">03</div>
+                <h3>最短6ヶ月で脱毛完了</h3>
+                <p>毛周期に合わせた効率的な施術スケジュールをご提案。最短6ヶ月、平均8ヶ月で自己処理不要のすべすべ肌に。</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-num">04</div>
+                <h3>駅徒歩3分・完全個室</h3>
+                <p>駅から近く、仕事帰りや休日にも気軽に通えます。施術は完全個室で行いますので、リラックスした空間でお過ごしいただけます。</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-num">05</div>
+                <h3>有資格スタッフによる丁寧な対応</h3>
+                <p>全スタッフが美容関連の資格を保有。お肌の状態を見極め、一人ひとりに最適な施術プランをご提案いたします。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing centered" id="plan">
+    <div class="section-inner">
+        <span class="section-label">Price</span>
+        <h2 class="section-title reveal">料金プラン</h2>
+        <p class="section-desc reveal">すべてのプランに初回カウンセリング無料が含まれています。</p>
+        <div class="pricing-cards">
+            <div class="pricing-card reveal">
+                <h3>ワキ脱毛プラン</h3>
+                <div class="price">980<small>円/月</small></div>
+                <p class="price-note">総額 19,800円（税込）</p>
+                <ul>
+                    <li>施術回数 6回</li>
+                    <li>施術時間 約15分/回</li>
+                    <li>冷却ジェル代込み</li>
+                    <li>アフターケア付き</li>
+                </ul>
+                <a href="#contact" class="btn-card">無料で相談する</a>
+            </div>
+            <div class="pricing-card popular reveal">
+                <div class="popular-badge">人気 No.1</div>
+                <h3>全身脱毛プラン</h3>
+                <div class="price">2,980<small>円/月</small></div>
+                <p class="price-note">総額 198,000円（税込）</p>
+                <ul>
+                    <li>施術回数 8回</li>
+                    <li>全身22部位対応</li>
+                    <li>VIO含む</li>
+                    <li>顔脱毛含む</li>
+                    <li>シェービング代無料</li>
+                    <li>アフターケア付き</li>
+                </ul>
+                <a href="#contact" class="btn-card">無料で相談する</a>
+            </div>
+            <div class="pricing-card reveal">
+                <h3>部位セレクトプラン</h3>
+                <div class="price">1,980<small>円/月</small></div>
+                <p class="price-note">総額 98,000円（税込）</p>
+                <ul>
+                    <li>施術回数 6回</li>
+                    <li>お好きな5部位を選択</li>
+                    <li>組み合わせ自由</li>
+                    <li>アフターケア付き</li>
+                </ul>
+                <a href="#contact" class="btn-card">無料で相談する</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FLOW -->
+<section class="section centered">
+    <div class="section-inner">
+        <span class="section-label">Flow</span>
+        <h2 class="section-title reveal">ご利用の流れ</h2>
+        <p class="section-desc reveal">初めての方でも安心。4つのステップで脱毛をスタートできます。</p>
+        <div class="flow-steps" style="text-align: left;">
+            <div class="flow-step reveal">
+                <div class="flow-num">1</div>
+                <div class="flow-body">
+                    <h3>無料カウンセリング予約</h3>
+                    <p>Webまたはお電話でご予約ください。所要時間は約60分。お肌の状態や毛質を確認し、最適なプランをご提案します。</p>
+                </div>
+            </div>
+            <div class="flow-step reveal">
+                <div class="flow-num">2</div>
+                <div class="flow-body">
+                    <h3>お試し施術</h3>
+                    <p>ご希望の方には、カウンセリング当日にお試し施術を実施。痛みの感じ方や効果を実際に体感していただけます。</p>
+                </div>
+            </div>
+            <div class="flow-step reveal">
+                <div class="flow-num">3</div>
+                <div class="flow-body">
+                    <h3>ご契約・施術スタート</h3>
+                    <p>プランにご納得いただけましたらご契約。毛周期に合わせたスケジュールで、定期的に施術を行います。</p>
+                </div>
+            </div>
+            <div class="flow-step reveal">
+                <div class="flow-num">4</div>
+                <div class="flow-body">
+                    <h3>脱毛完了・アフターフォロー</h3>
+                    <p>規定回数の施術完了後も、気になる箇所があれば追加施術のご相談が可能。肌ケアのアドバイスも行います。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VOICE -->
+<section class="section voice centered">
+    <div class="section-inner">
+        <span class="section-label">Voice</span>
+        <h2 class="section-title reveal">お客様の声</h2>
+        <p class="section-desc reveal">実際にご利用いただいたお客様からの感想をご紹介します。</p>
+        <div class="voice-grid">
+            <div class="voice-card reveal">
+                <div class="voice-header">
+                    <div class="voice-avatar">👩</div>
+                    <div class="voice-meta">
+                        <strong>A.K 様</strong>
+                        <span>20代 / 全身脱毛プラン</span>
+                    </div>
+                </div>
+                <div class="voice-stars">★★★★★</div>
+                <p>痛みが本当に少なくてびっくりしました。以前通っていたサロンでは毎回我慢していたのですが、こちらは全然平気でした。スタッフさんの対応もとても丁寧で、安心して通えています。</p>
+            </div>
+            <div class="voice-card reveal">
+                <div class="voice-header">
+                    <div class="voice-avatar">👩</div>
+                    <div class="voice-meta">
+                        <strong>M.S 様</strong>
+                        <span>30代 / 全身脱毛プラン</span>
+                    </div>
+                </div>
+                <div class="voice-stars">★★★★★</div>
+                <p>仕事帰りに通えるのが決め手でした。駅から近いので、平日の夜でも無理なく通えます。6回目を終えたところですが、自己処理がほとんど不要になりました。もっと早く始めればよかった！</p>
+            </div>
+            <div class="voice-card reveal">
+                <div class="voice-header">
+                    <div class="voice-avatar">👩</div>
+                    <div class="voice-meta">
+                        <strong>Y.T 様</strong>
+                        <span>20代 / 部位セレクトプラン</span>
+                    </div>
+                </div>
+                <div class="voice-stars">★★★★★</div>
+                <p>料金が明確で安心しました。最初のカウンセリングで総額を教えていただけたので、追加料金の心配がなかったです。完全個室なのもリラックスできてよかったです。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section centered">
+    <div class="section-inner">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title reveal">よくあるご質問</h2>
+        <div class="faq-list reveal">
+            <div class="faq-item">
+                <div class="faq-q">痛みはどのくらいですか？</div>
+                <div class="faq-a">最新の冷却システム搭載機器を使用しているため、従来の脱毛と比べて痛みを約90%カットしています。多くのお客様から「ほとんど痛みを感じなかった」とのお声をいただいております。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">何回通えば効果を実感できますか？</div>
+                <div class="faq-a">個人差はありますが、3回目の施術後から毛の減りを実感される方が多いです。全身脱毛の場合、平均8回で自己処理がほぼ不要になります。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">予約は取りやすいですか？</div>
+                <div class="faq-a">Web予約システムを導入しており、24時間いつでもご予約いただけます。平日の夜や土日も営業しておりますので、お仕事帰りや休日にも通いやすい環境です。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">敏感肌でも大丈夫ですか？</div>
+                <div class="faq-a">はい、敏感肌の方にも安心して施術を受けていただけます。カウンセリング時にお肌の状態を確認し、出力を調整いたします。万が一肌トラブルが起きた場合の保証制度もございます。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">途中で解約はできますか？</div>
+                <div class="faq-a">はい、いつでも解約可能です。未消化分の施術回数に応じて返金対応いたします。解約手数料もかかりません。</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+    <div class="section-inner" style="position: relative; z-index: 1;">
+        <span class="section-label">Contact</span>
+        <h2 class="section-title reveal">まずは無料カウンセリングから</h2>
+        <p class="section-desc reveal">ご不明な点やご不安なことがあれば、お気軽にご相談ください。<br>無理な勧誘は一切行いません。</p>
+        <div class="final-cta-buttons reveal">
+            <a href="#" class="btn-main">無料カウンセリングを予約する →</a>
+            <a href="tel:0120-000-000" class="btn-white">☎ 0120-000-000</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">LUMINE BEAUTY SALON</div>
+    <p>〒000-0000 東京都渋谷区○○1-2-3 ○○ビル5F</p>
+    <div class="footer-links">
+        <a href="#">プライバシーポリシー</a>
+        <a href="#">特定商取引法に基づく表記</a>
+    </div>
+    <p>© 2026 LUMINE Beauty Salon. All Rights Reserved.</p>
+    <p style="margin-top: 12px; font-size: 11px; opacity: 0.5;">※これはポートフォリオ用のデモサイトです。架空のサービスです。</p>
+</footer>
+
+<script>
+    // Floating CTA
+    const floatingCta = document.getElementById('floatingCta');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 600) {
+            floatingCta.classList.add('visible');
+        } else {
+            floatingCta.classList.remove('visible');
+        }
+    });
+
+    // Scroll reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+    revealElements.forEach(el => observer.observe(el));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+        q.addEventListener('click', () => {
+            const item = q.parentElement;
+            item.classList.toggle('open');
+        });
+    });
+</script>
+
+</body>
+</html>
